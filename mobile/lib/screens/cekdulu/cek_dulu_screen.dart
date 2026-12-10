@@ -445,7 +445,7 @@ class _ScanHeroState extends State<ScanHero> with SingleTickerProviderStateMixin
     return BatikBackground(
       borderRadius: BorderRadius.circular(24),
       child: SizedBox(
-        height: 250,
+        height: 265,
         child: Stack(
           children: [
             Positioned(

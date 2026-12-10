@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\CekDuluController;
 use App\Http\Controllers\Api\ConsultationController;
+use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\Practitioner\PractitionerController;
 use App\Http\Controllers\Api\Umkm\UmkmController;
@@ -30,6 +31,7 @@ Route::prefix('auth')->group(function () {
 });
 
 // ===== Publik: marketplace, edukasi, direktori praktisi =====
+Route::get('/files/{path}', [FileController::class, '__invoke'])->where('path', '.*');
 Route::get('/categories', [CatalogController::class, 'categories']);
 Route::get('/conditions', [CatalogController::class, 'conditions']);
 Route::get('/products', [CatalogController::class, 'products']);

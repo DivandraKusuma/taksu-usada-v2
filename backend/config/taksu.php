@@ -50,10 +50,15 @@ return [
 
     // Ekstraksi label via model vision-language (Pindai Kemasan)
     'ai' => [
-        'driver' => env('TAKSU_AI_DRIVER', 'anthropic'), // anthropic | none
+        'driver' => env('TAKSU_AI_DRIVER', 'openrouter'), // openrouter | anthropic | none
         'api_key' => env('ANTHROPIC_API_KEY'),
         'model' => env('ANTHROPIC_MODEL', 'claude-sonnet-5-5'),
         'base_url' => env('ANTHROPIC_BASE_URL', 'https://api.anthropic.com'),
+        'openrouter' => [
+            'api_key' => env('OPENROUTER_API_KEY'),
+            'model' => env('OPENROUTER_MODEL', 'nvidia/nemotron-3.5-super-vl:free'),
+            'base_url' => env('OPENROUTER_BASE_URL', 'https://openrouter.ai/api/v1'),
+        ],
         'timeout' => (int) env('TAKSU_AI_TIMEOUT', 25),
         // Kolom dengan keyakinan di bawah nilai ini ditandai "perlu verifikasi"
         'min_confidence' => 0.70,
