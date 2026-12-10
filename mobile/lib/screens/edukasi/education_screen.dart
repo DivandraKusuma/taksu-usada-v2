@@ -75,18 +75,24 @@ class _TabsHeader extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      color: AppColors.cream,
-      child: const TabBar(
-        labelColor: AppColors.primaryDark,
-        unselectedLabelColor: AppColors.muted,
-        indicatorColor: AppColors.primary,
-        indicatorWeight: 3,
-        labelStyle: TextStyle(fontFamily: 'Satoshi', fontWeight: FontWeight.w800, fontSize: 14),
-        tabs: [
-          Tab(text: 'Artikel'),
-          Tab(text: 'Tanaman & keamanan'),
-        ],
+    return SizedBox(
+      height: maxExtent,
+      child: Material(
+        color: AppColors.cream,
+        child: const Align(
+          alignment: Alignment.bottomCenter,
+          child: TabBar(
+            labelColor: AppColors.primaryDark,
+            unselectedLabelColor: AppColors.muted,
+            indicatorColor: AppColors.primary,
+            indicatorWeight: 3,
+            labelStyle: TextStyle(fontFamily: 'Satoshi', fontWeight: FontWeight.w800, fontSize: 14),
+            tabs: [
+              Tab(text: 'Artikel'),
+              Tab(text: 'Tanaman & keamanan'),
+            ],
+          ),
+        ),
       ),
     );
   }
