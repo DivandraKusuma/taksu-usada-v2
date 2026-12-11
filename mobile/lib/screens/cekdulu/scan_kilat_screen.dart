@@ -647,7 +647,7 @@ class _TopBar extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  'Scan Kilat',
+                  'Scan Produk',
                   style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
                 ),
                 Text(
