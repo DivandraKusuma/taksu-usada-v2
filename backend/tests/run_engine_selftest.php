@@ -128,6 +128,7 @@ function test(string $name, Closure $fn): void
 }
 
 require __DIR__.'/Unit/CekDuluEngineTest.php';
+require __DIR__.'/Unit/AssistantTest.php';
 
 $failed = 0;
 foreach ($tests as $name => $fn) {

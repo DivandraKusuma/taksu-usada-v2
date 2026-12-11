@@ -9,10 +9,10 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\CekDuluController;
 use App\Http\Controllers\Api\ConsultationController;
-use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\Practitioner\PractitionerController;
 use App\Http\Controllers\Api\Umkm\UmkmController;
+use App\Http\Controllers\Api\WellnessController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +21,24 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Format respons: { success, message, data, meta? }
 */
+
+Route::get('/files/{path}', function (\Illuminate\Http\Request $request, $path) {
+    $fullPath = storage_path('app/public/' . $path);
+    if (! file_exists($fullPath)) {
+        abort(404, 'File not found');
+    }
+
+    $mime = mime_content_type($fullPath) ?: 'application/octet-stream';
+    $headers = [
+        'Content-Type' => $mime,
+        'Access-Control-Allow-Origin' => '*',
+        'Access-Control-Allow-Methods' => 'GET, OPTIONS',
+        'Access-Control-Allow-Headers' => '*',
+        'Cache-Control' => 'public, max-age=86400',
+    ];
+
+    return response()->file($fullPath, $headers);
+})->where('path', '.*');
 
 Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'OK', 'data' => ['time' => now()->toIso8601String()]]));
 
@@ -31,7 +49,6 @@ Route::prefix('auth')->group(function () {
 });
 
 // ===== Publik: marketplace, edukasi, direktori praktisi =====
-Route::get('/files/{path}', [FileController::class, '__invoke'])->where('path', '.*');
 Route::get('/categories', [CatalogController::class, 'categories']);
 Route::get('/conditions', [CatalogController::class, 'conditions']);
 Route::get('/products', [CatalogController::class, 'products']);
@@ -51,7 +68,13 @@ Route::prefix('cek-dulu')->group(function () {
     Route::post('/verify', [CekDuluController::class, 'verify'])->middleware('throttle:30,1');
     Route::post('/cek-aman', [CekDuluController::class, 'cekAman'])->middleware('throttle:60,1');
     Route::get('/result/{uuid}', [CekDuluController::class, 'show'])->whereUuid('uuid');
+    Route::get('/samples', [CekDuluController::class, 'samples']);
 });
+
+// ===== Wellness: Peta Tubuh & Asisten Usada (gratis, boleh tanpa login) =====
+Route::get('/wellness/body-map', [WellnessController::class, 'bodyMap']);
+Route::get('/wellness/topics/{id}', [WellnessController::class, 'topic'])->where('id', '[a-z_]+');
+Route::post('/assistant/chat', [WellnessController::class, 'chat'])->middleware('throttle:30,1');
 
 // ===== Pengguna masuk =====
 Route::middleware('auth:sanctum')->group(function () {

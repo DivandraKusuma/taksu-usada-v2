@@ -17,19 +17,15 @@ final class Media
             return $path;
         }
 
-        // Lewat rute API (bukan /storage/* statis) agar respons membawa header
-        // CORS saat aplikasi web mengambil gambar lintas-origin (dev server).
         return rtrim((string) config('app.url'), '/').'/api/files/'.ltrim($path, '/');
     }
 
-    /** Kebalikan url(): "http://host/api/files/products/a.jpg" → "products/a.jpg". */
+    /** Kebalikan url(): "http://host/storage/products/a.jpg" → "products/a.jpg". */
     public static function pathFromUrl(string $value): string
     {
-        foreach (['/api/files/', '/storage/'] as $marker) {
-            $pos = strpos($value, $marker);
-            if ($pos !== false && (str_starts_with($value, 'http://') || str_starts_with($value, 'https://'))) {
-                return substr($value, $pos + strlen($marker));
-            }
+        $pos = strpos($value, '/storage/');
+        if ($pos !== false && (str_starts_with($value, 'http://') || str_starts_with($value, 'https://'))) {
+            return substr($value, $pos + strlen('/storage/'));
         }
 
         return ltrim($value, '/');

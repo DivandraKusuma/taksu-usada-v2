@@ -17,6 +17,7 @@ import '../auth/login_screen.dart';
 import 'cek_aman_screen.dart';
 import 'cek_dulu_result_screen.dart';
 import 'history_screen.dart';
+import 'scan_kilat_screen.dart';
 
 /// Cek Dulu: Pindai Kemasan → koreksi data label → Trust Score & Cek Aman.
 class CekDuluScreen extends StatefulWidget {
@@ -223,11 +224,18 @@ class _CekDuluScreenState extends State<CekDuluScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              FilledButton.icon(
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ScanKilatScreen())),
+                icon: const Icon(Icons.bolt),
+                label: const Text('Scan Kilat — langsung dapat skor'),
+              ),
+              const SizedBox(height: 8),
               if (_aiEnabled) ...[
-                FilledButton.icon(
+                OutlinedButton.icon(
                   onPressed: () => _pick(ImageSource.camera),
                   icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('Foto kemasan'),
+                  label: const Text('Foto kemasan lalu cocokkan data'),
                 ),
                 const SizedBox(height: 8),
                 Row(
@@ -445,7 +453,7 @@ class _ScanHeroState extends State<ScanHero> with SingleTickerProviderStateMixin
     return BatikBackground(
       borderRadius: BorderRadius.circular(24),
       child: SizedBox(
-        height: 265,
+        height: 250,
         child: Stack(
           children: [
             Positioned(

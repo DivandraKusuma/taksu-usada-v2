@@ -42,3 +42,30 @@ Satu kurva (easeOutCubic). Masuk: 380 ms, stagger 50 ms. Segel Taksu: 1.200 ms. 
 - Tidak memakai foto pribadi (`user.jpg`) dan video latar 22 MB: berat dan tidak relevan untuk toko.
 - Gambar besar dikompres (±50 MB → ±3 MB) agar aplikasi tetap ringan.
 - Tidak ada rating bintang: belum ada data ulasan nyata, jadi tidak dipalsukan. Yang ditampilkan: segel Trust Score, jumlah terjual, asal UMKM, dan persentase bahan lokal.
+
+## Fitur Demo Day v2.2 — arah desain
+
+Tiga fitur baru memakai bahasa yang sama dengan Segel Taksu, supaya terasa satu aplikasi dan bukan tempelan.
+
+```
+Idea:        Setiap pemeriksaan dibaca seperti lontar: baris demi baris, lalu dicap.
+Signature:   Scan Kilat. Garis baca emas menyapu label; hasil "tertulis" sebagai baris lontar
+             yang tersambung satu garis; terakhir Segel Taksu turun dan mengendap (skala 1,12 → 1,
+             rotasi −4° → 0°) bersama getar haptic.
+Emotion:     Kamera yang tenang dan yakin, bukan alarm. Hasil merah tetap tegas tapi tidak panik.
+Motion verb: "membuka seperti daun" (naik 12 px + muncul) dan "cap mengendap" untuk segel.
+Screenshot:  Layar hasil Scan Kilat: baris lontar bercentang di kartu putih, segel besar bercahaya.
+```
+
+| Layar | Komposisi | Momen hidup saat diam |
+|---|---|---|
+| Scan Kilat (idle) | Panggung gelap penuh (seperti aplikasi kamera) → bingkai bidik bersudut emas → dok putih di bawah: contoh produk + tombol rana besar di tengah | Garis baca emas bergerak naik-turun pelan |
+| Scan Kilat (hasil) | Foto kecil + nama → kartu "lontar" bergaris dengan garis penghubung → segel → dok aksi lengket | Cahaya segel bernapas pelan |
+| Asisten Usada | Kartu sambutan batik + kisi keluhan bergambar ikon (2 kolom) → percakapan; jawaban = kartu "lembar saran" bertajuk, produk sebagai kartu bergambar, rujukan praktisi sebagai kartu mint, darurat sebagai kartu merah penuh | Titik "aktif" di avatar berdenyut |
+| Peta Tubuh | Lingkaran mint lembut di belakang siluet → titik zona berdenyut seperti napas → zona terpilih bercincin emas; deret chip zona di bawah sebagai jalur alternatif (aksesibel) | Titik zona bernapas |
+
+Aturan tambahan:
+- Dok bawah selalu putih dengan radius atas 28, sehingga aksi utama selalu di zona ibu jari.
+- Satu warna aksi utama (`primary`); emas hanya untuk garis baca, sudut bidik, dan cincin zona terpilih.
+- Merah hanya untuk "berisiko/hindari/darurat"; tidak dipakai sebagai dekorasi.
+- Semua animasi berhenti di "kurangi gerakan"; isi tetap lengkap.

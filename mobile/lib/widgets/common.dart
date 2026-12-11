@@ -333,8 +333,9 @@ class _BusyButtonState extends State<BusyButton> {
 class KeyValue extends StatelessWidget {
   final String label;
   final String value;
+  final double labelWidth;
 
-  const KeyValue(this.label, this.value, {super.key});
+  const KeyValue(this.label, this.value, {super.key, this.labelWidth = 130});
 
   @override
   Widget build(BuildContext context) {

@@ -13,9 +13,12 @@ import '../../widgets/conditions_picker.dart';
 import '../../widgets/product_card.dart';
 import '../../widgets/ui.dart';
 import '../cekdulu/cek_aman_screen.dart';
+import '../cekdulu/scan_kilat_screen.dart';
 import '../edukasi/article_detail_screen.dart';
 import '../konsultasi/practitioner_detail_screen.dart';
 import '../konsultasi/practitioners_screen.dart';
+import '../wellness/assistant_screen.dart';
+import '../wellness/body_map_screen.dart';
 import 'marketplace_screen.dart';
 import 'product_detail_screen.dart';
 import 'user_shell.dart';
@@ -95,9 +98,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       image: Img.tekoHerbal,
                       title: 'Periksa dulu, baru minum',
                       subtitle: 'Foto kemasan, lihat Trust Score dan keamanannya untukmu.',
-                      cta: 'Mulai Cek Dulu',
+                      cta: 'Scan Kilat',
                       height: double.infinity,
-                      onTap: () => widget.onNavigate(2),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ScanKilatScreen())),
                     ),
                     for (final b in Img.banners)
                       _ImageSlide(image: b, label: 'Edukasi Usada Bali', onTap: () => widget.onNavigate(3)),
@@ -107,6 +110,35 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             SliverToBoxAdapter(child: _QuickActions(onNavigate: widget.onNavigate)),
             SliverToBoxAdapter(child: _ConditionsStrip(auth: auth)),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: PhotoBanner(
+                        image: Img.apotekAlam,
+                        title: 'Peta Tubuh',
+                        subtitle: 'Sentuh area yang tidak nyaman',
+                        height: 150,
+                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BodyMapScreen())),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: PhotoBanner(
+                        image: Img.tekoHerbal,
+                        title: 'Asisten Usada',
+                        subtitle: 'Ceritakan keluhanmu',
+                        height: 150,
+                        onTap: () =>
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => const AssistantScreen())),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
             SliverToBoxAdapter(
               child: FutureBuilder<_HomeData>(
                 future: _future,
@@ -340,17 +372,21 @@ class _QuickActions extends StatelessWidget {
           Expanded(
             child: Reveal(
               index: 0,
-              child: QuickAction(image: Img.illLumpang, label: 'Cek Dulu', onTap: () => onNavigate(2)),
+              child: QuickAction(
+                image: Img.illLumpang,
+                label: 'Scan Kilat',
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ScanKilatScreen())),
+              ),
             ),
           ),
           Expanded(
             child: Reveal(
               index: 1,
               child: QuickAction(
-                image: Img.illDemam,
-                label: 'Cek Aman',
+                image: Img.illRacik,
+                label: 'Asisten Usada',
                 tint: const Color(0xFFFFF4E0),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CekAmanScreen())),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AssistantScreen())),
               ),
             ),
           ),
@@ -358,10 +394,10 @@ class _QuickActions extends StatelessWidget {
             child: Reveal(
               index: 2,
               child: QuickAction(
-                image: Img.illKonsultasi,
-                label: 'Konsultasi',
-                tint: const Color(0xFFE6F2F0),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PractitionersScreen())),
+                image: Img.illSakit,
+                label: 'Peta Tubuh',
+                tint: const Color(0xFFF3EFE6),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BodyMapScreen())),
               ),
             ),
           ),
@@ -369,10 +405,10 @@ class _QuickActions extends StatelessWidget {
             child: Reveal(
               index: 3,
               child: QuickAction(
-                image: Img.illRamuan,
-                label: 'Edukasi',
-                tint: const Color(0xFFF3EFE6),
-                onTap: () => onNavigate(3),
+                image: Img.illKonsultasi,
+                label: 'Konsultasi',
+                tint: const Color(0xFFE6F2F0),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PractitionersScreen())),
               ),
             ),
           ),

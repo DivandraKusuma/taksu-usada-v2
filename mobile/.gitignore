@@ -11,4 +11,3 @@ android/.gradle/
 android/local.properties
 ios/Pods/
 ios/.symlinks/
-.env

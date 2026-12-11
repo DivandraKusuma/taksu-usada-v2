@@ -22,6 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => EnsureRole::class,
         ]);
+        $middleware->append([
+            \Illuminate\Http\Middleware\HandleCors::class,
+            \App\Http\Middleware\CorsForStorage::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // Semua error API dikembalikan dalam format JSON yang konsisten:

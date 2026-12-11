@@ -48,21 +48,28 @@ return [
         'batch' => 'Nomor bets',
     ],
 
-    // Ekstraksi label via model vision-language (Pindai Kemasan)
+    // AI untuk Pindai Kemasan & Asisten Usada.
+    // Bawaan: Google Gemini (ada tier gratis). Kunci gratis: https://aistudio.google.com/apikey
     'ai' => [
-        'driver' => env('TAKSU_AI_DRIVER', 'openrouter'), // openrouter | anthropic | none
-        'api_key' => env('ANTHROPIC_API_KEY'),
-        'model' => env('ANTHROPIC_MODEL', 'claude-sonnet-5-5'),
-        'base_url' => env('ANTHROPIC_BASE_URL', 'https://api.anthropic.com'),
-        'openrouter' => [
-            'api_key' => env('OPENROUTER_API_KEY'),
-            'model' => env('OPENROUTER_MODEL', 'nvidia/nemotron-3.5-super-vl:free'),
-            'base_url' => env('OPENROUTER_BASE_URL', 'https://openrouter.ai/api/v1'),
-        ],
+        'driver' => env('TAKSU_AI_DRIVER', 'gemini'), // gemini | anthropic | none
         'timeout' => (int) env('TAKSU_AI_TIMEOUT', 25),
+        'gemini' => [
+            'api_key' => env('GEMINI_API_KEY'),
+            // Dicoba berurutan; model berikutnya dipakai bila kuota/model pertama tidak tersedia.
+            'models' => env('GEMINI_MODELS', 'gemini-flash-latest,gemini-flash-lite-latest,gemini-2.5-flash'),
+            'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com'),
+        ],
+        'anthropic' => [
+            'api_key' => env('ANTHROPIC_API_KEY'),
+            'model' => env('ANTHROPIC_MODEL', 'claude-sonnet-5-5'),
+            'base_url' => env('ANTHROPIC_BASE_URL', 'https://api.anthropic.com'),
+        ],
         // Kolom dengan keyakinan di bawah nilai ini ditandai "perlu verifikasi"
         'min_confidence' => 0.70,
     ],
+
+    // Nomor darurat yang ditampilkan Asisten Usada untuk tanda bahaya.
+    'emergency_number' => env('TAKSU_EMERGENCY_NUMBER', '119'),
 
     // Marketplace
     'commission_rate' => 0.10,

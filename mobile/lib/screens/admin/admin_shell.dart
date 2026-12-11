@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/api.dart';
+import '../../core/assets.dart';
 import '../../core/format.dart';
 import '../../core/json.dart';
 import '../../core/theme.dart';
 import '../../state/auth_state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/ui.dart';
 import '../account/edit_profile_screen.dart';
 import '../umkm/umkm_shell.dart' show LogoutTile;
 import 'admin_curation_screen.dart';
@@ -207,25 +209,32 @@ class _AdminDashboardState extends State<_AdminDashboard> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Card(
-                color: AppColors.primaryDark,
+              BatikBackground(
+                borderRadius: BorderRadius.circular(T.rCard),
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
                     children: [
-                      const Text(
-                        'North Star · Cek Dulu selesai bulan ini',
-                        style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'North Star · Cek Dulu selesai bulan ini',
+                              style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                            ),
+                            Text(
+                              '${ns.integer('cek_dulu_this_month')}',
+                              style: const TextStyle(color: Colors.white, fontSize: 38, fontWeight: FontWeight.w900),
+                            ),
+                            Text(
+                              'Total sepanjang waktu: ${ns.integer('cek_dulu_total')}',
+                              style: const TextStyle(color: Colors.white70),
+                            ),
+                          ],
+                        ),
                       ),
-                      Text(
-                        '${ns.integer('cek_dulu_this_month')}',
-                        style: const TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w800),
-                      ),
-                      Text(
-                        'Total sepanjang waktu: ${ns.integer('cek_dulu_total')}',
-                        style: const TextStyle(color: Colors.white70),
-                      ),
+                      Image.asset(Img.illLumpang, height: 84, excludeFromSemantics: true),
                     ],
                   ),
                 ),
@@ -260,6 +269,13 @@ class _AdminDashboardState extends State<_AdminDashboard> {
                     Icons.edit_note,
                     () => widget.onNavigate(4),
                   ),
+                  _QueueCard(
+                    'Produk tayang',
+                    m.integer('products_published'),
+                    Icons.verified,
+                    () => widget.onNavigate(1),
+                    alert: false,
+                  ),
                 ],
               ),
               const SectionTitle('Marketplace'),
@@ -268,13 +284,13 @@ class _AdminDashboardState extends State<_AdminDashboard> {
                   padding: const EdgeInsets.all(14),
                   child: Column(
                     children: [
-                      KeyValue('Produk tayang', '${m.integer('products_published')}'),
-                      KeyValue('Produk ditangguhkan', '${m.integer('products_suspended')}'),
-                      KeyValue('UMKM terverifikasi', '${m.integer('umkm_verified')}'),
-                      KeyValue('Pesanan bulan ini', '${m.integer('orders_this_month')}'),
-                      KeyValue('Nilai transaksi bulan ini', rupiah(m.integer('gmv_this_month'))),
-                      KeyValue('Komisi 10% bulan ini', rupiah(m.integer('commission_this_month'))),
-                      KeyValue('Produk berdata label lengkap', '${m.dbl('complete_data_pct') ?? 0}%'),
+                      KeyValue('Produk tayang', '${m.integer('products_published')}', labelWidth: 210),
+                      KeyValue('Produk ditangguhkan', '${m.integer('products_suspended')}', labelWidth: 210),
+                      KeyValue('UMKM terverifikasi', '${m.integer('umkm_verified')}', labelWidth: 210),
+                      KeyValue('Pesanan bulan ini', '${m.integer('orders_this_month')}', labelWidth: 210),
+                      KeyValue('Nilai transaksi bulan ini', rupiah(m.integer('gmv_this_month')), labelWidth: 210),
+                      KeyValue('Komisi 10% bulan ini', rupiah(m.integer('commission_this_month')), labelWidth: 210),
+                      KeyValue('Produk berdata label lengkap', '${m.dbl('complete_data_pct') ?? 0}%', labelWidth: 210),
                     ],
                   ),
                 ),
@@ -285,9 +301,9 @@ class _AdminDashboardState extends State<_AdminDashboard> {
                   padding: const EdgeInsets.all(14),
                   child: Column(
                     children: [
-                      KeyValue('Pengajuan bulan ini', '${c.integer('this_month')}'),
-                      KeyValue('Selesai (total)', '${c.integer('completed')}'),
-                      KeyValue('Praktisi terverifikasi', '${c.integer('practitioners_verified')}'),
+                      KeyValue('Pengajuan bulan ini', '${c.integer('this_month')}', labelWidth: 210),
+                      KeyValue('Selesai (total)', '${c.integer('completed')}', labelWidth: 210),
+                      KeyValue('Praktisi terverifikasi', '${c.integer('practitioners_verified')}', labelWidth: 210),
                     ],
                   ),
                 ),
@@ -313,12 +329,13 @@ class _QueueCard extends StatelessWidget {
   final int count;
   final IconData icon;
   final VoidCallback onTap;
+  final bool alert;
 
-  const _QueueCard(this.label, this.count, this.icon, this.onTap);
+  const _QueueCard(this.label, this.count, this.icon, this.onTap, {this.alert = true});
 
   @override
   Widget build(BuildContext context) {
-    final color = count > 0 ? AppColors.caution : AppColors.safe;
+    final color = alert && count > 0 ? AppColors.caution : AppColors.safe;
     return SizedBox(
       width: 170,
       child: Card(

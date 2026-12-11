@@ -29,7 +29,7 @@ MySQL: ganti `DB_CONNECTION=mysql` dan isi kolom DB di `.env`.
 
 ### Pindai Kemasan (opsional)
 
-Isi `ANTHROPIC_API_KEY` di `.env` untuk membaca label dari foto (model vision-language). Tanpa kunci, aplikasi otomatis memakai isian manual — seluruh fitur lain tetap berjalan. Waktu tunggu dibatasi `TAKSU_AI_TIMEOUT` (bawaan 25 detik, target proposal < 30 detik).
+AI (Pindai Kemasan/Scan Kilat & Asisten Usada) memakai **Google Gemini tier gratis** secara bawaan: buat kunci di https://aistudio.google.com/apikey lalu isi `GEMINI_API_KEY` di `.env` (`TAKSU_AI_DRIVER=gemini`). Opsional berbayar: `TAKSU_AI_DRIVER=anthropic` + `ANTHROPIC_API_KEY`. Tanpa kunci, aplikasi otomatis memakai isian manual dan mode aturan — seluruh fitur lain tetap berjalan. Waktu tunggu dibatasi `TAKSU_AI_TIMEOUT` (bawaan 25 detik, target proposal < 30 detik).
 
 ## Akun demo (kata sandi: `password`)
 
@@ -62,7 +62,10 @@ app/Verification/        Mesin Cek Dulu (PHP murni, dapat diuji terpisah)
 app/Services/
   VerificationService.php  Integrasi verifikator ke pengajuan, produk, pindai, pemeriksaan ulang
   AlternativeFinder.php    Alternatif terkurasi yang lebih aman
-  LabelExtractor.php       Pindai Kemasan via API vision-language
+  AiClient.php             Klien AI (Gemini gratis / Anthropic) dengan model cadangan
+  LabelExtractor.php       Pindai Kemasan via AI vision
+  AssistantService.php     Asisten Usada (tanda bahaya → AI tersaring → mode aturan)
+  WellnessService.php      Peta Tubuh: ramuan, keamanan per kondisi, produk tersaring
 config/taksu.php         Bobot, ambang, unsur penandaan, AI, komisi
 database/data/           Basis pengetahuan awal + artikel + foto demo
 ```
@@ -83,7 +86,7 @@ Perintah: `php artisan taksu:reverify` — terapkan basis pengetahuan terbaru ke
 
 ## Deploy (Railway/VPS)
 
-Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://domain-anda`, database, dan `ANTHROPIC_API_KEY` (opsional), lalu jalankan `php artisan migrate --force`, `php artisan db:seed --class=KnowledgeBaseSeeder --force` (hanya basis pengetahuan, tanpa akun demo), dan `php artisan storage:link`. Buat akun admin pertama lewat `php artisan tinker`:
+Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://domain-anda`, database, dan `GEMINI_API_KEY` (opsional, gratis), lalu jalankan `php artisan migrate --force`, `php artisan db:seed --class=KnowledgeBaseSeeder --force` (hanya basis pengetahuan, tanpa akun demo), dan `php artisan storage:link`. Buat akun admin pertama lewat `php artisan tinker`:
 
 ```php
 App\Models\User::create(['name' => 'Admin', 'email' => 'admin@domain', 'password' => 'kata-sandi-kuat', 'role' => 'admin']);

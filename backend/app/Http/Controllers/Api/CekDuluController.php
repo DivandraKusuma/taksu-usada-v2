@@ -13,6 +13,7 @@ use App\Services\LabelExtractor;
 use App\Services\VerificationService;
 use App\Support\Composition;
 use App\Support\Media;
+use App\Support\WellnessData;
 use App\Verification\SafetyChecker;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -39,6 +40,18 @@ class CekDuluController extends Controller
             'cek_bpom_url' => config('taksu.cek_bpom_url'),
             'disclaimer' => config('taksu.disclaimer'),
         ]);
+    }
+
+    /** Contoh label untuk demo booth (bila kamera/AI sedang tidak tersedia). */
+    public function samples()
+    {
+        return $this->ok(collect(WellnessData::load()->samples())->map(fn ($s) => [
+            'key' => $s['key'],
+            'title' => $s['title'],
+            'hint' => $s['hint'],
+            'tone' => $s['tone'],
+            'fields' => $s['fields'],
+        ])->values());
     }
 
     /** Langkah 1 — Pindai Kemasan: unggah foto → kolom label (dapat dikoreksi pengguna). */
